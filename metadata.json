@@ -1,0 +1,6 @@
+{
+  "name": "ThreeForge",
+  "description": "Three.js 3D game builder with real-time HTML/CSS/JS editor, responsive WebView preview, local image/audio asset drag-and-drop embedding, and single-file HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

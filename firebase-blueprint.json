@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "Project": {
+      "title": "ThreeForge Game Project",
+      "description": "A user-authored Three.js single-file HTML game project with HTML, CSS, JS source code and local asset references.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching Firebase Auth uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the Three.js game project (1-80 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional short description of the game project (up to 300 chars)."
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Identifier of the starter template used (e.g. neon_cube, terrain_runner, audio_pulse, blank)."
+        },
+        "htmlCode": {
+          "type": "string",
+          "description": "HTML markup for the Three.js game body/overlay."
+        },
+        "cssCode": {
+          "type": "string",
+          "description": "CSS stylesheet for responsive viewport and HUD."
+        },
+        "jsCode": {
+          "type": "string",
+          "description": "JavaScript Three.js game logic."
+        },
+        "assetNames": {
+          "type": "array",
+          "description": "Bounded list (max 30) of local image/audio asset filenames referenced by the project."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "templateId",
+        "htmlCode",
+        "cssCode",
+        "jsCode",
+        "assetNames",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Per-user owned Three.js game projects stored in Firestore."
+    }
+  }
+}

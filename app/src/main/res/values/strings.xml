@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">ThreeForge</string>
+    <string name="auth_tagline">3D WebGL Game Builder • Single-File HTML Studio</string>
+    <string name="auth_subtitle">Create Three.js games with real-time WebView preview, drag-and-drop image &amp; audio assets, and instant web link sharing.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="error_no_internet">Unable to load Three.js CDN or sync cloud projects. Check your connection.</string>
+    <string name="action_run">Run</string>
+    <string name="action_save">Save</string>
+    <string name="action_export">Export &amp; Share</string>
+    <string name="action_import_code">Import File</string>
+    <string name="action_add_image">Add Image</string>
+    <string name="action_add_audio">Add Audio</string>
+</resources>
