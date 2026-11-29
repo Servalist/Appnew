@@ -19,15 +19,27 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Beri izin eksekusi gradlew
-        run: chmod +x ./gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Compile Debug APK
-        run: ./gradlew assembleDebug
+        run: |
+          GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" | head -n 1)
+          if [ -n "$GRADLEW_PATH" ]; then
+            PROJECT_DIR=$(dirname "$GRADLEW_PATH")
+            cd "$PROJECT_DIR"
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            BUILD_FILE=$(find . -maxdepth 3 \( -name "build.gradle" -o -name "build.gradle.kts" \) | head -n 1)
+            if [ -n "$BUILD_FILE" ]; then
+              cd "$(dirname "$BUILD_FILE")"
+            fi
+            gradle assembleDebug
+          fi
 
       - name: Upload File APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
-
+          path: "**/build/outputs/apk/debug/*.apk"
